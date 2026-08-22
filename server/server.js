@@ -3,7 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 
 import connectDB from "./config/db.js";
-import transactionRoutes from "./routes/transactionRoutes.js";
+import transactionRoutes from "./routes/TransactionRoutes.js";
 
 // fix mongodb dns resolution issue
 import dns from "dns";
