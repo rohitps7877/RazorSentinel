@@ -21,9 +21,7 @@ function AnalyzeTransaction() {
     const [result, setResult] = useState(null);
 
 
-    // =========================
     // HANDLE INPUT
-    // =========================
 
     const handleChange = (e) => {
 
@@ -37,9 +35,7 @@ function AnalyzeTransaction() {
     };
 
 
-    // =========================
     // SUBMIT TRANSACTION
-    // =========================
 
     const handleSubmit = async (e) => {
 
@@ -49,9 +45,7 @@ function AnalyzeTransaction() {
         setResult(null);
 
 
-        // =========================
         // VALIDATE FORM
-        // =========================
 
         const transactionId =
             formData.transactionId?.trim();
@@ -93,10 +87,7 @@ function AnalyzeTransaction() {
             const token =
                 localStorage.getItem("token");
 
-
-            // =========================
             // SEND TRANSACTION
-            // =========================
 
             const response = await API.post(
                 "/transactions",
@@ -124,10 +115,7 @@ function AnalyzeTransaction() {
                 response.data
             );
 
-
-            // =========================
             // SHOW RESULT
-            // =========================
 
             setResult(
                 response.data.transaction ||
@@ -156,10 +144,7 @@ function AnalyzeTransaction() {
 
     };
 
-
-    // =========================
     // RISK STYLE
-    // =========================
 
     const getRiskStyle = (riskLevel) => {
 
@@ -206,24 +191,9 @@ function AnalyzeTransaction() {
 
         <div className="min-h-screen bg-[#0b0d13] text-white">
 
-
-            {/* =========================
-                SIDEBAR
-            ========================= */}
-
             <Sidebar />
 
-
-            {/* =========================
-                MAIN
-            ========================= */}
-
             <main className="min-h-screen lg:ml-72 pt-16 lg:pt-0">
-
-
-                {/* =========================
-                    HEADER
-                ========================= */}
 
                 <header className="h-20 border-b border-slate-800 flex items-center justify-between px-5 sm:px-8 lg:px-10">
 
@@ -250,26 +220,11 @@ function AnalyzeTransaction() {
 
                 </header>
 
-
-                {/* =========================
-                    CONTENT
-                ========================= */}
-
                 <section className="p-5 sm:p-8 lg:p-10">
 
                     <div className="max-w-6xl mx-auto">
 
-
-                        {/* =========================
-                            BACK BUTTON
-                        ========================= */}
-
                         <BackButton />
-
-
-                        {/* =========================
-                            INTRO
-                        ========================= */}
 
                         <div className="mb-8">
 
@@ -289,11 +244,6 @@ function AnalyzeTransaction() {
 
                         </div>
 
-
-                        {/* =========================
-                            ERROR
-                        ========================= */}
-
                         {error && (
 
                             <div className="mb-6 rounded-xl border border-red-500/20 bg-red-500/10 px-5 py-4 text-red-400">
@@ -305,16 +255,7 @@ function AnalyzeTransaction() {
                         )}
 
 
-                        {/* =========================
-                            GRID
-                        ========================= */}
-
                         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-
-
-                            {/* =========================
-                                FORM
-                            ========================= */}
 
                             <div className="xl:col-span-2 bg-[#151821] border border-slate-800 rounded-2xl p-6 sm:p-8">
 
@@ -337,11 +278,6 @@ function AnalyzeTransaction() {
                                     className="space-y-5"
                                 >
 
-
-                                    {/* =========================
-                                        TRANSACTION ID
-                                    ========================= */}
-
                                     <div>
 
                                         <label className="block text-sm text-slate-400 mb-2">
@@ -360,11 +296,6 @@ function AnalyzeTransaction() {
                                         />
 
                                     </div>
-
-
-                                    {/* =========================
-                                        AMOUNT
-                                    ========================= */}
 
                                     <div>
 
@@ -394,11 +325,6 @@ function AnalyzeTransaction() {
 
                                     </div>
 
-
-                                    {/* =========================
-                                        LOCATION
-                                    ========================= */}
-
                                     <div>
 
                                         <label className="block text-sm text-slate-400 mb-2">
@@ -417,11 +343,6 @@ function AnalyzeTransaction() {
                                         />
 
                                     </div>
-
-
-                                    {/* =========================
-                                        DEVICE
-                                    ========================= */}
 
                                     <div>
 
@@ -442,10 +363,6 @@ function AnalyzeTransaction() {
 
                                     </div>
 
-
-                                    {/* =========================
-                                        PAYMENT METHOD
-                                    ========================= */}
 
                                     <div>
 
@@ -482,18 +399,10 @@ function AnalyzeTransaction() {
                                                 Bank Transfer
                                             </option>
 
-                                            <option value="CASH">
-                                                Cash
-                                            </option>
-
                                         </select>
 
                                     </div>
 
-
-                                    {/* =========================
-                                        SUBMIT BUTTON
-                                    ========================= */}
 
                                     <button
                                         type="submit"
@@ -512,10 +421,6 @@ function AnalyzeTransaction() {
 
                             </div>
 
-
-                            {/* =========================
-                                RESULT CARD
-                            ========================= */}
 
                             <div className="bg-[#151821] border border-slate-800 rounded-2xl overflow-hidden">
 
