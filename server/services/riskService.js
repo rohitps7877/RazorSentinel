@@ -5,10 +5,12 @@ const calculateRisk = (user, transaction) => {
     let deviceScore = 0;
     let timeScore = 0;
 
+    // =========================
     // 1. Amount deviation
+    // =========================
 
     const averageAmount =
-        user.averageTransactionAmount;
+        user.averageTransactionAmount || 0;
 
     if (averageAmount > 0) {
 
@@ -26,44 +28,78 @@ const calculateRisk = (user, transaction) => {
         }
     }
 
+
+    // =========================
     // 2. Location deviation
+    // =========================
 
-    const knownLocation =
-        user.usualLocations.includes(
-            transaction.location
-        );
+    const usualLocations =
+        user.usualLocations || [];
 
-    if (!knownLocation) {
-        locationScore = 25;
+    // Only check location if user has history
+    if (usualLocations.length > 0) {
+
+        const knownLocation =
+            usualLocations.includes(
+                transaction.location
+            );
+
+        if (!knownLocation) {
+            locationScore = 25;
+        }
     }
 
+
+    // =========================
     // 3. Device deviation
+    // =========================
 
-    const knownDevice =
-        user.knownDevices.includes(
-            transaction.deviceId
-        );
+    const knownDevices =
+        user.knownDevices || [];
 
-    if (!knownDevice) {
-        deviceScore = 25;
+    // Only check device if user has history
+    if (knownDevices.length > 0) {
+
+        const knownDevice =
+            knownDevices.includes(
+                transaction.deviceId
+            );
+
+        if (!knownDevice) {
+            deviceScore = 25;
+        }
     }
 
 
+    // =========================
     // 4. Time deviation
+    // =========================
 
-    const transactionHour =
-        new Date(transaction.timestamp).getHours();
+    const usualTransactionHours =
+        user.usualTransactionHours || [];
 
-    const knownHour =
-        user.usualTransactionHours.includes(
-            transactionHour
-        );
+    // Only check time if user has history
+    if (usualTransactionHours.length > 0) {
 
-    if (!knownHour) {
-        timeScore = 10;
+        const transactionHour =
+            new Date(
+                transaction.timestamp
+            ).getHours();
+
+        const knownHour =
+            usualTransactionHours.includes(
+                transactionHour
+            );
+
+        if (!knownHour) {
+            timeScore = 10;
+        }
     }
 
-    // Final score
+
+    // =========================
+    // FINAL SCORE
+    // =========================
 
     const totalScore =
         amountScore +
@@ -75,22 +111,33 @@ const calculateRisk = (user, transaction) => {
     let riskLevel = "LOW";
 
     if (totalScore >= 75) {
+
         riskLevel = "CRITICAL";
+
     } else if (totalScore >= 50) {
+
         riskLevel = "HIGH";
+
     } else if (totalScore >= 25) {
+
         riskLevel = "MEDIUM";
     }
 
 
     return {
+
         riskScore: totalScore,
+
         riskLevel,
 
         riskFactors: {
+
             amount: amountScore,
+
             location: locationScore,
+
             device: deviceScore,
+
             time: timeScore
         }
     };
